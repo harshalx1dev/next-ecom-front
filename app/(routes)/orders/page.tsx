@@ -1,31 +1,72 @@
-import { getOrders } from "@/actions/get-orders";
+import { getOrder } from "@/actions/get-order";
 import OrderList from "@/components/order-list";
 import { Container } from "@/components/ui/container";
 import { Order } from "@/types";
 
 export const metadata = {
-  title: "Orders",
+  title: "Find your order",
 };
 
-const OrdersPage = async () => {
-  let orders: Order[] = [];
+const OrdersPage = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ id?: string }>;
+}) => {
+  const id = (await searchParams).id?.trim();
+  let order: Order | null = null;
+  let failed = false;
 
-  try {
-    orders = await getOrders();
-  } catch (error) {
-    console.error('[ORDERS]', error);
+  if (id) {
+    try {
+      order = await getOrder(id);
+      failed = !order;
+    } catch (error) {
+      console.error("[ORDERS]", error);
+      failed = true;
+    }
   }
 
   return (
     <Container>
       <div className="pb-10 pt-12 sm:pt-16">
         <h1 className="h-section">
-          <span>Orders</span>
-          <span>Each order, paid or unpaid.</span>
+          <span>Find your order</span>
+          <span>Enter the order ID from your confirmation.</span>
         </h1>
-        <div className="mt-10">
-          <OrderList orders={orders || []} />
-        </div>
+
+        <form method="get" className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+          <label htmlFor="order-id" className="sr-only">
+            Order ID
+          </label>
+          <input
+            id="order-id"
+            name="id"
+            defaultValue={id}
+            required
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Order ID"
+            className="mono h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 text-sm text-ink outline-none placeholder:text-dim focus-visible:border-mint focus-visible:ring-2 focus-visible:ring-mint/40"
+          />
+          <button
+            type="submit"
+            className="h-11 shrink-0 cursor-pointer rounded-xl border border-mint bg-mint px-6 text-[15px] font-semibold text-on-mint transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            Find order
+          </button>
+        </form>
+
+        {failed && (
+          <p role="alert" className="mt-5 text-ink-2">
+            We couldn&apos;t find an order with that ID. Check it and try again.
+          </p>
+        )}
+
+        {order && (
+          <div className="mt-10">
+            <OrderList orders={[order]} />
+          </div>
+        )}
       </div>
     </Container>
   );

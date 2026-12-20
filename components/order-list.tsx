@@ -57,14 +57,18 @@ const OrderList = ({ orders }: { orders: Order[] }) => {
                   {new Date(order.createdAt).toISOString().split("T")[0]}
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <Phone aria-hidden="true" className="size-4" />
-                <span className="mono">{order.phone}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin aria-hidden="true" className="size-4" />
-                <span className="max-w-xs truncate">{order.address}</span>
-              </div>
+              {order.phone && (
+                <div className="flex items-center gap-2">
+                  <Phone aria-hidden="true" className="size-4" />
+                  <span className="mono">{order.phone}</span>
+                </div>
+              )}
+              {order.address && (
+                <div className="flex items-center gap-2">
+                  <MapPin aria-hidden="true" className="size-4" />
+                  <span className="max-w-xs truncate">{order.address}</span>
+                </div>
+              )}
             </div>
           </CardHeader>
 

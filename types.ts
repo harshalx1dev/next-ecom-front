@@ -43,8 +43,8 @@ export interface Order {
   id: string;
   orderItems: OrderItem[];
   isPaid: boolean;
-  phone: string;
-  address: string;
+  phone?: string;
+  address?: string;
   createdAt: string;
 }
 
