@@ -2,23 +2,27 @@ import { getOrder } from "@/actions/get-order";
 import OrderList from "@/components/order-list";
 import { Container } from "@/components/ui/container";
 import { Order } from "@/types";
+import { requireStore } from "@/lib/store";
 
 export const metadata = {
   title: "Find your order",
 };
 
 const OrdersPage = async ({
+  params,
   searchParams,
 }: {
+  params: Promise<{ store: string }>;
   searchParams: Promise<{ id?: string }>;
 }) => {
+  const store = await requireStore((await params).store);
   const id = (await searchParams).id?.trim();
   let order: Order | null = null;
   let failed = false;
 
   if (id) {
     try {
-      order = await getOrder(id);
+      order = await getOrder(store.id, id);
       failed = !order;
     } catch (error) {
       console.error("[ORDERS]", error);

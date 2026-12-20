@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { ArrowRight } from "lucide-react";
 import { CSSProperties } from "react";
 import { CategoryGroup, pad2, withImage } from "@/lib/catalog";

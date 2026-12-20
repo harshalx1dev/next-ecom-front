@@ -9,14 +9,16 @@ import { HowItWorks } from "@/components/home/how-it-works";
 import { Lookbook } from "@/components/home/lookbook";
 import { Ticker } from "@/components/home/ticker";
 import { groupByCategory } from "@/lib/catalog";
+import { requireStore } from "@/lib/store";
 
 export const revalidate = 0;
 
-const HomePage = async () => {
+const HomePage = async ({ params }: { params: Promise<{ store: string }> }) => {
+  const store = await requireStore((await params).store);
   const [billboards, products, categories] = await Promise.all([
-    getBillboards(),
-    getProducts({}),
-    getCategories(),
+    getBillboards(store.id),
+    getProducts(store.id),
+    getCategories(store.id),
   ]);
 
   const featured = products.filter((product) => product.isFeatured);
@@ -24,7 +26,7 @@ const HomePage = async () => {
 
   return (
     <>
-      <Hero billboard={billboards[0]} categories={categories} products={products} featured={featured} />
+      <Hero storeName={store.name} billboard={billboards[0]} categories={categories} products={products} featured={featured} />
       <Ticker categories={categories} products={products} />
       <FeaturedStage items={featured} />
       <CategoryRows groups={groups} />

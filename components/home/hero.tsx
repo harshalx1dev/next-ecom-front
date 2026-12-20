@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import { Billboard, Category, Product } from "@/types";
-import { BRAND_NAME } from "@/lib/brand";
 import { joinNames, withImage } from "@/lib/catalog";
 import { ButtonLink } from "@/components/ui/custom-button";
 import { Container } from "@/components/ui/container";
@@ -9,6 +8,7 @@ import { HeroCanvas } from "./hero-canvas";
 import { KineticText, wordCount } from "./kinetic-text";
 
 interface HeroProps {
+  storeName: string;
   billboard?: Billboard | null;
   categories: Category[];
   products: Product[];
@@ -16,8 +16,8 @@ interface HeroProps {
 }
 
 // "The window": kinetic headline from the billboard, a line-drawn case with featured pieces inside.
-export const Hero = ({ billboard, categories, products, featured }: HeroProps) => {
-  const headline = billboard?.label?.trim() || BRAND_NAME;
+export const Hero = ({ storeName, billboard, categories, products, featured }: HeroProps) => {
+  const headline = billboard?.label?.trim() || storeName;
   const names = categories.map((category) => category.name).filter(Boolean);
   const count = products.length;
 

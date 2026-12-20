@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { useEffect, useRef, useState } from "react";
 import { Product } from "@/types";
 import { cn } from "@/lib/utils";

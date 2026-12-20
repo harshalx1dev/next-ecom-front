@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
 import { ViewTransitionGate } from "@/components/view-transition";
 import { BRAND_NAME } from "@/lib/brand";
 import { THEME_SCRIPT } from "@/lib/theme";
@@ -66,11 +64,7 @@ export default function RootLayout({
         <ModalProvider />
         <ToastProvider />
         <ViewTransitionGate />
-        <Navbar />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

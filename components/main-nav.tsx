@@ -2,8 +2,9 @@
 
 import { cn } from "@/lib/utils";
 import { Category } from "@/types";
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { usePathname } from "next/navigation";
+import { useStoreHref } from "@/components/store-context";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 interface MainNavProps {
@@ -13,12 +14,13 @@ interface MainNavProps {
 // Links with one 16px line that slides to whichever link is active.
 export const MainNav = ({ data }: MainNavProps) => {
   const pathname = usePathname();
+  const toHref = useStoreHref();
   const routes = [
-    { href: "/products", label: "Shop", active: pathname === "/products" },
+    { href: "/products", label: "Shop", active: pathname === toHref("/products") },
     ...(data ?? []).map((route) => ({
       href: `/categories/${route.id}`,
       label: route.name,
-      active: pathname === `/categories/${route.id}`,
+      active: pathname === toHref(`/categories/${route.id}`),
     })),
   ];
 

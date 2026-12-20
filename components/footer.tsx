@@ -1,15 +1,16 @@
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { getCategories } from "@/actions/get-categories";
 import { BrandMark } from "./brand-mark";
 import { Container } from "./ui/container";
 import { ThemeSegmented } from "./theme-toggle";
-import { BRAND_NAME } from "@/lib/brand";
+import type { StoreInfo } from "@/lib/store";
 
 const linkClass =
   "inline-flex min-h-11 items-center rounded-md text-[15px] text-ink-2 transition-colors duration-300 hover:text-mint";
 
-export const Footer = async () => {
-  const categories = await getCategories();
+export const Footer = async ({ store }: { store: StoreInfo }) => {
+  const categories = await getCategories(store.id);
+  const BRAND_NAME = store.name;
 
   return (
     <footer className="relative mt-10 overflow-hidden border-t border-line">

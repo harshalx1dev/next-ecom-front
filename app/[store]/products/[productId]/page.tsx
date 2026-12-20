@@ -6,13 +6,15 @@ import { ProductRail } from "@/components/product-rail";
 import { RecentlyViewed } from "@/components/recently-viewed";
 import { Container } from "@/components/ui/container";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/store-link";
+import { requireStore } from "@/lib/store";
 
-const ProductPage = async ({ params }: { params: Promise<{ productId: string }> }) => {
-  const { productId } = await params;
-  const product = await getProduct(productId);
+const ProductPage = async ({ params }: { params: Promise<{ store: string; productId: string }> }) => {
+  const { store: slug, productId } = await params;
+  const store = await requireStore(slug);
+  const product = await getProduct(store.id, productId);
   if (!product) notFound();
-  const suggestedProducts = await getProducts({ categoryId: product.category?.id });
+  const suggestedProducts = await getProducts(store.id, { categoryId: product.category?.id });
   const related = suggestedProducts.filter((item) => item.id !== product.id);
 
   const crumb = "rounded-sm transition-colors duration-300 hover:text-ink";

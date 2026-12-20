@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { CSSProperties } from "react";
 import { Product } from "@/types";
 import { AddToCartButton } from "@/components/add-to-cart";

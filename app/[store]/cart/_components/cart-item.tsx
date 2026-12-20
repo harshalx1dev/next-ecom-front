@@ -7,7 +7,7 @@ import { Product } from "@/types";
 import type { CSSProperties } from "react";
 import { X, Minus, Plus } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/store-link";
 
 interface CartItemProps {
   item: Product & { quantity: number };

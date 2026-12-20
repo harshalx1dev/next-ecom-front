@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { ButtonHTMLAttributes, ComponentProps, forwardRef } from "react";
 
 export const buttonStyles = cva(

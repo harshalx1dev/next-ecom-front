@@ -1,7 +1,7 @@
 "use client";
 
 import { Package, ShoppingBag } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { useEffect, useState } from "react";
 import useCart from "@/hooks/use-cart";
 import { ThemeToggle } from "./theme-toggle";

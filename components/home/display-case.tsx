@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { CSSProperties, useEffect, useState } from "react";
 import { formatPrice } from "@/lib/format";
 

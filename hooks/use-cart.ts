@@ -22,6 +22,9 @@ const useCart = create(
     (set, get) => ({
       items: [],
       addItem: (data, quantity = 1) => {
+        // A cart belongs to one store: adding from another store starts a fresh cart.
+        const sameStore = get().items.every((item) => item.storeId === data.storeId);
+        if (!sameStore) set({ items: [] });
         const currentItems = get().items;
         const existingItem = currentItems.find((item) => item.id === data.id);
 

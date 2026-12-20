@@ -12,6 +12,7 @@ export interface Category {
 }
 
 export interface Product {
+  storeId?: string;
   id: string;
   name: string;
   category: Category;

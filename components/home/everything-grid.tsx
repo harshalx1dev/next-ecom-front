@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/store-link";
 import { ArrowRight } from "lucide-react";
 import { CSSProperties, useState } from "react";
 import { CategoryGroup } from "@/lib/catalog";

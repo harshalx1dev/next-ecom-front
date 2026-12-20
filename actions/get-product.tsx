@@ -1,9 +1,10 @@
 import { Product } from "@/types";
+import { storeApi } from "@/lib/store";
 
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/products`;
+const PATH = "/products";
 
-export const getProduct = async (productId: string): Promise<Product | null> => {
-  const url = `${URL}/${productId}`;
+export const getProduct = async (storeId: string, productId: string): Promise<Product | null> => {
+  const url = `${storeApi(storeId)}${PATH}/${productId}`;
 
   try {
     const productsRes = await fetch(url);

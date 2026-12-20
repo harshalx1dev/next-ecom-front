@@ -2,6 +2,7 @@ import { getProducts } from "@/actions/get-products";
 import { Container } from "@/components/ui/container";
 import { NoResults } from "@/components/ui/no-results";
 import { ProductGrid } from "@/components/product-grid";
+import { requireStore } from "@/lib/store";
 
 export const revalidate = 0;
 
@@ -9,8 +10,9 @@ export const metadata = {
   title: "All products",
 };
 
-const AllProductsPage = async () => {
-  const products = await getProducts({});
+const AllProductsPage = async ({ params }: { params: Promise<{ store: string }> }) => {
+  const store = await requireStore((await params).store);
+  const products = await getProducts(store.id);
 
   return (
     <Container>

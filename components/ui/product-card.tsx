@@ -2,7 +2,8 @@
 
 import { Product } from "@/types";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/store-link";
+import { useStoreHref } from "@/components/store-context";
 import { useRouter } from "next/navigation";
 import { Expand, ImageOff } from "lucide-react";
 import { CSSProperties, MouseEvent, MouseEventHandler, useRef } from "react";
@@ -25,6 +26,7 @@ const defaultSizes = "(min-width: 1280px) 22vw, (min-width: 1024px) 28vw, 50vw";
 // A product on its plinth: its own colour spills as a floor glow, brightening on hover.
 export const ProductCard = ({ product, className, priority, sizes = defaultSizes }: ProductCardProps) => {
   const router = useRouter();
+  const toHref = useStoreHref();
   const { onOpen } = usePreviewModal();
   const frame = useRef<HTMLDivElement>(null);
 
@@ -41,7 +43,7 @@ export const ProductCard = ({ product, className, priority, sizes = defaultSizes
   const onNavigate = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (navigateWithTransition((target) => router.push(target), href, frame.current)) {
+    if (navigateWithTransition((target) => router.push(target), toHref(href), frame.current)) {
       event.preventDefault();
     }
   };

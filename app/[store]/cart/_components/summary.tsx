@@ -7,8 +7,11 @@ import axios from "axios";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { storeApi } from "@/lib/store";
+import { useStore } from "@/components/store-context";
 
 export const Summary = () => {
+  const store = useStore();
   const items = useCart((state) => state.items);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -23,7 +26,7 @@ export const Summary = () => {
     setIsLoading(true);
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_URL}/checkout`,
+        `${storeApi(store.id)}/checkout`,
         {
           items: items.map((item) => ({
             productId: item.id,

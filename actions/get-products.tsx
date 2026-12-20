@@ -1,7 +1,8 @@
 import { Product } from "@/types";
 import queryString from "query-string";
+import { storeApi } from "@/lib/store";
 
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/products`;
+const PATH = "/products";
 
 interface Query {
   categoryId?: string;
@@ -10,9 +11,9 @@ interface Query {
   isFeatured?: boolean;
 }
 
-export const getProducts = async ({ categoryId, colorId, isFeatured, sizeId }: Query): Promise<Product[]> => {
+export const getProducts = async (storeId: string, { categoryId, colorId, isFeatured, sizeId }: Query = {}): Promise<Product[]> => {
   const newUrl = queryString.stringifyUrl({
-    url: URL,
+    url: `${storeApi(storeId)}${PATH}`,
     query: {
       colorId,
       sizeId,

@@ -1,10 +1,11 @@
 import { Category } from "@/types";
+import { storeApi } from "@/lib/store";
 
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/categories`;
+const PATH = "/categories";
 
-export const getCategories = async (): Promise<Category[]> => {
+export const getCategories = async (storeId: string): Promise<Category[]> => {
   try {
-    const categoriesRes = await fetch(URL);
+    const categoriesRes = await fetch(`${storeApi(storeId)}${PATH}`);
     if (!categoriesRes.ok) return [];
     const body = await categoriesRes.json();
     return body.data ?? [];

@@ -6,9 +6,10 @@ import { CategoryBand } from "@/components/category-band";
 import { Container } from "@/components/ui/container";
 import { CategoryBrowser } from "./_components/category-browser";
 import { notFound } from "next/navigation";
+import { requireStore } from "@/lib/store";
 
 interface CategoryPageProps {
-  params: Promise<{ categoryId: string }>;
+  params: Promise<{ store: string; categoryId: string }>;
   searchParams: Promise<{
     colorId: string;
     sizeId: string;
@@ -16,13 +17,14 @@ interface CategoryPageProps {
 }
 
 const CategoryPage = async ({ params, searchParams }: CategoryPageProps) => {
-  const { categoryId } = await params;
+  const { store: slug, categoryId } = await params;
+  const store = await requireStore(slug);
   const { colorId, sizeId } = await searchParams;
   const [products, sizes, colors, category] = await Promise.all([
-    getProducts({ categoryId, colorId, sizeId }),
-    getSizes(categoryId),
-    getColors(),
-    getCategory(categoryId),
+    getProducts(store.id, { categoryId, colorId, sizeId }),
+    getSizes(store.id, categoryId),
+    getColors(store.id),
+    getCategory(store.id, categoryId),
   ]);
   if (!category) notFound();
 

@@ -1,10 +1,11 @@
 import { Billboard } from "@/types";
+import { storeApi } from "@/lib/store";
 
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/billboards`;
+const PATH = "/billboards";
 
-export const getBillboards = async (): Promise<Billboard[]> => {
+export const getBillboards = async (storeId: string): Promise<Billboard[]> => {
   try {
-    const billboardsRes = await fetch(URL);
+    const billboardsRes = await fetch(`${storeApi(storeId)}${PATH}`);
     if (!billboardsRes.ok) return [];
     const body = await billboardsRes.json();
     return body.data ?? [];

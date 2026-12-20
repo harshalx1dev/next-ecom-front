@@ -2,7 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import Link from "next/link";
+import Link from "@/components/store-link";
+import { useStoreHref } from "@/components/store-context";
 import { cn } from "@/lib/utils";
 import { Category } from "@/types";
 import { ArrowUpRight, Menu } from "lucide-react";
@@ -15,12 +16,13 @@ interface MobileNavbarProps {
 // A bottom sheet, so every link sits within thumb reach.
 const MobileNavbar = ({ data }: MobileNavbarProps) => {
   const pathname = usePathname();
+  const toHref = useStoreHref();
   const routes = [
-    { href: "/products", label: "Shop all", active: pathname === "/products" },
+    { href: "/products", label: "Shop all", active: pathname === toHref("/products") },
     ...(data ?? []).map(route => ({
       href: `/categories/${route.id}`,
       label: route.name,
-      active: pathname === `/categories/${route.id}`,
+      active: pathname === toHref(`/categories/${route.id}`),
     })),
   ];
 
