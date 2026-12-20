@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // Stores now live under /{storeSlug}. Old single-store URLs go to the original store.
-const DEFAULT_STORE = process.env.DEFAULT_STORE_SLUG || "hmx1-b5fffe";
+const DEFAULT_STORE = process.env.DEFAULT_STORE_SLUG || "hmx1";
 
 const nextConfig: NextConfig = {
   images: {
@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // First slug the HMX1 store had (briefly live)
+      { source: "/hmx1-b5fffe/:path*", destination: "/hmx1/:path*", permanent: true },
       { source: "/products", destination: `/${DEFAULT_STORE}/products`, permanent: false },
       { source: "/products/:id", destination: `/${DEFAULT_STORE}/products/:id`, permanent: false },
       { source: "/categories/:id", destination: `/${DEFAULT_STORE}/categories/:id`, permanent: false },
