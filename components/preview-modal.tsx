@@ -17,7 +17,7 @@ export const PreviewModal = () => {
           <Gallery images={product.images} name={product.name} glow={product.color?.value} sizes="(min-width: 640px) 380px, 90vw" />
         </div>
         <div className="sm:col-span-7">
-          <Info product={product} variant="modal" />
+          <Info key={product.id} product={product} variant="modal" />
         </div>
       </div>
     </Modal>

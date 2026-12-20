@@ -21,6 +21,18 @@ export interface Product {
   price: string;
   isFeatured: boolean;
   images: Image[];
+  /** Empty or missing: the product sells as one item using `size` and `color`. */
+  variants?: ProductVariant[];
+}
+
+export interface ProductVariant {
+  id: string;
+  productId: string;
+  sizeId: string;
+  colorId: string;
+  stock: number;
+  size: Size;
+  color: Color;
 }
 
 export interface Image {
@@ -53,4 +65,5 @@ export interface OrderItem {
   id: string;
   product: Product;
   quantity: number;
+  variant?: { size: { name: string }; color: { name: string; value?: string } } | null;
 }

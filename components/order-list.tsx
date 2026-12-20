@@ -78,7 +78,7 @@ const OrderList = ({ orders }: { orders: Order[] }) => {
             </h3>
 
             <ul className="divide-y divide-line">
-              {order.orderItems.map(({ product, quantity }, index) => (
+              {order.orderItems.map(({ product, quantity, variant }, index) => (
                 <li key={index} className="flex items-center gap-4 py-4 first:pt-0">
                   {product.images?.[0]?.url ? (
                     <Image
@@ -100,8 +100,8 @@ const OrderList = ({ orders }: { orders: Order[] }) => {
                       {product.category?.name}
                     </p>
                     <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-ink-2">
-                      <span>Size: {product.size?.name}</span>
-                      <span>Color: {product.color?.name}</span>
+                      <span>Size: {variant?.size.name ?? product.size?.name}</span>
+                      <span>Color: {variant?.color.name ?? product.color?.name}</span>
                       <span>Quantity: <span className="mono">{quantity}</span></span>
                     </p>
                   </div>

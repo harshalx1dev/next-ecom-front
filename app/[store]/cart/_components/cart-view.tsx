@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { EmptyCase } from "@/components/empty-case";
 import { ProductGrid } from "@/components/product-grid";
 import { ButtonLink } from "@/components/ui/custom-button";
-import useCart from "@/hooks/use-cart";
+import useCart, { lineKey } from "@/hooks/use-cart";
 import { Product } from "@/types";
 import { CartItem } from "./cart-item";
 import { CheckoutStatus } from "./checkout-status";
@@ -61,7 +61,7 @@ export const CartView = ({ featured }: { featured: Product[] }) => {
           <div className="lg:col-span-7">
             <ul className="border-t border-line">
               {items.map((item) => (
-                <CartItem key={item.id} item={item} />
+                <CartItem key={lineKey(item)} item={item} />
               ))}
             </ul>
           </div>

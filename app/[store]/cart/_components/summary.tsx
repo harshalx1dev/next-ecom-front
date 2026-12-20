@@ -30,6 +30,7 @@ export const Summary = () => {
         {
           items: items.map((item) => ({
             productId: item.id,
+            ...(item.variantId && { variantId: item.variantId }),
             quantity: item.quantity,
           })),
         }
@@ -38,7 +39,9 @@ export const Summary = () => {
       window.location.href = response.data.url;
     } catch (error) {
       console.error(error);
-      toast.error("Checkout failed. Please try again.");
+      // 400 (bad item) and 409 (not enough stock) carry a message the shopper can act on.
+      const message = axios.isAxiosError(error) ? error.response?.data?.message : undefined;
+      toast.error(typeof message === "string" && message ? message : "Checkout failed. Please try again.");
       setIsLoading(false);
     }
   };
