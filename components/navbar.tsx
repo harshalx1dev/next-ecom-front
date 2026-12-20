@@ -6,6 +6,7 @@ import { NavbarActions } from "./navbar-actions";
 import MobileNavbar from "@/components/mobile-navbar";
 import { NavShell } from "./nav-shell";
 import { BrandMark } from "./brand-mark";
+import { SearchForm } from "./search-form";
 import type { StoreInfo } from "@/lib/store";
 
 export const revalidate = 0;
@@ -28,6 +29,7 @@ export const Navbar = async ({ store }: { store: StoreInfo }) => {
           <div className="hidden lg:block">
             <MainNav data={categoriesData} />
           </div>
+          <SearchForm className="ml-auto hidden w-56 xl:block" />
           <NavbarActions />
           <div className="block lg:hidden">
             <MobileNavbar data={categoriesData} />

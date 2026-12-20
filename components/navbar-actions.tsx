@@ -1,6 +1,6 @@
 "use client";
 
-import { Package, ShoppingBag } from "lucide-react";
+import { Package, Search, ShoppingBag } from "lucide-react";
 import Link from "@/components/store-link";
 import { useEffect, useState } from "react";
 import useCart from "@/hooks/use-cart";
@@ -22,7 +22,10 @@ export const NavbarActions = () => {
   const count = isMounted ? items.reduce((sum, item) => sum + item.quantity, 0) : 0;
 
   return (
-    <div className="ml-auto flex items-center gap-0.5">
+    <div className="ml-auto flex items-center gap-0.5 xl:ml-0">
+      <Link href="/search" aria-label="Search" className={`${iconLink} hidden sm:grid xl:hidden`}>
+        <Search aria-hidden="true" size={21} strokeWidth={1.7} />
+      </Link>
       <ThemeToggle className="hidden sm:grid" />
       <Link href="/orders" aria-label="Orders" className={iconLink}>
         <Package aria-hidden="true" size={21} strokeWidth={1.7} />

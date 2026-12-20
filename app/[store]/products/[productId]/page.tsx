@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getProduct } from "@/actions/get-product";
 import { getProducts } from "@/actions/get-products";
 import { Gallery } from "@/components/gallery";
@@ -7,9 +8,36 @@ import { RecentlyViewed } from "@/components/recently-viewed";
 import { Container } from "@/components/ui/container";
 import { notFound } from "next/navigation";
 import Link from "@/components/store-link";
-import { requireStore } from "@/lib/store";
+import { JsonLd } from "@/components/json-ld";
+import { getStoreBySlug, requireStore } from "@/lib/store";
+import { productDescription, productJsonLd } from "@/lib/seo";
 
-const ProductPage = async ({ params }: { params: Promise<{ store: string; productId: string }> }) => {
+type ProductPageProps = { params: Promise<{ store: string; productId: string }> };
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { store: slug, productId } = await params;
+  const store = await getStoreBySlug(slug);
+  if (!store) return {};
+  const product = await getProduct(store.id, productId);
+  if (!product) return { title: "Product not found" };
+  const description = productDescription(product);
+  const image = product.images?.[0]?.url;
+  return {
+    title: product.name,
+    description,
+    alternates: { canonical: `/${store.slug}/products/${product.id}` },
+    openGraph: {
+      title: `${product.name} | ${store.name}`,
+      description,
+      type: "website",
+      siteName: store.name,
+      ...(image ? { images: [{ url: image, alt: product.name }] } : {}),
+    },
+    twitter: { card: image ? "summary_large_image" : "summary", title: product.name, description },
+  };
+}
+
+const ProductPage = async ({ params }: ProductPageProps) => {
   const { store: slug, productId } = await params;
   const store = await requireStore(slug);
   const product = await getProduct(store.id, productId);
@@ -21,6 +49,7 @@ const ProductPage = async ({ params }: { params: Promise<{ store: string; produc
 
   return (
     <Container>
+      <JsonLd data={productJsonLd(store.slug, product)} />
       <div className="pb-28 pt-8 sm:pt-10 lg:pb-20">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-dim">

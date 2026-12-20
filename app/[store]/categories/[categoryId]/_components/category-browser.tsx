@@ -3,8 +3,11 @@
 import { X } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import queryString from "query-string";
-import { useMemo, useState } from "react";
+import { Pagination } from "@/components/pagination";
 import { ProductGrid } from "@/components/product-grid";
+import { SortControl } from "@/components/sort-control";
+import { useStoreHref } from "@/components/store-context";
+import { type Page, type SortKey, keepParams } from "@/lib/browse";
 import { ButtonLink } from "@/components/ui/custom-button";
 import { NoResults } from "@/components/ui/no-results";
 import { cn } from "@/lib/utils";
@@ -14,37 +17,30 @@ import { MobileFilters } from "./mobile-filters";
 
 interface CategoryBrowserProps {
   categoryId: string;
+  /** The current page of products, already filtered, sorted and sliced on the server. */
   products: Product[];
+  page: Page<Product>;
+  sort: SortKey;
   sizes: Size[];
   colors: Color[];
 }
 
-type Sort = "default" | "asc" | "desc";
-const sorts: { value: Sort; label: string }[] = [
-  { value: "default", label: "Default" },
-  { value: "asc", label: "Price, low to high" },
-  { value: "desc", label: "Price, high to low" },
-];
-
-export const CategoryBrowser = ({ categoryId, products, sizes, colors }: CategoryBrowserProps) => {
+export const CategoryBrowser = ({ categoryId, products, page, sort, sizes, colors }: CategoryBrowserProps) => {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [sort, setSort] = useState<Sort>("default");
-
-  const sorted = useMemo(() => {
-    if (sort === "default") return products;
-    const direction = sort === "asc" ? 1 : -1;
-    return [...products].sort((a, b) => (Number(a.price) - Number(b.price)) * direction);
-  }, [products, sort]);
+  const toHref = useStoreHref();
 
   const sizeId = searchParams.get("sizeId");
   const colorId = searchParams.get("colorId");
   const activeSize = sizes.find((size) => size.id === sizeId);
   const activeColor = colors.find((color) => color.id === colorId);
   const hasFilters = Boolean(sizeId || colorId);
+  const path = toHref(`/categories/${categoryId}`);
+  const kept = keepParams(Object.fromEntries(searchParams.entries()), ["sizeId", "colorId"]);
+  const linkParams = sort === "newest" ? kept : { ...kept, sort };
 
   const clear = (key: "sizeId" | "colorId") => {
-    const query = { ...queryString.parse(searchParams.toString()), [key]: null };
+    const query = { ...queryString.parse(searchParams.toString()), [key]: null, page: null };
     router.push(queryString.stringifyUrl({ url: location.pathname, query }, { skipNull: true }), { scroll: false });
   };
 
@@ -62,24 +58,11 @@ export const CategoryBrowser = ({ categoryId, products, sizes, colors }: Categor
         <div>
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line pb-4">
             <p className="mono text-[13px] text-ink-2" aria-live="polite">
-              {sorted.length} {sorted.length === 1 ? "result" : "results"}
+              {page.total} {page.total === 1 ? "result" : "results"}
             </p>
             <div className="flex items-center gap-3">
               <MobileFilters sizes={sizes} colors={colors} />
-              <label className="flex items-center gap-2 text-sm text-dim">
-                <span className="sr-only sm:not-sr-only">Sort</span>
-                <select
-                  value={sort}
-                  onChange={(event) => setSort(event.target.value as Sort)}
-                  className="min-h-11 cursor-pointer rounded-lg border border-line bg-surface px-3 text-[15px] text-ink"
-                >
-                  {sorts.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <SortControl action={path} sort={sort} preserved={kept} />
             </div>
           </div>
 
@@ -109,7 +92,7 @@ export const CategoryBrowser = ({ categoryId, products, sizes, colors }: Categor
           )}
 
           <div className="mt-8">
-            {sorted.length === 0 ? (
+            {page.total === 0 ? (
               <NoResults
                 title={hasFilters ? "Nothing matches these filters" : "No products here yet"}
                 message={hasFilters ? "Try removing one, or reset them all." : "This category has no products at the moment."}
@@ -125,7 +108,10 @@ export const CategoryBrowser = ({ categoryId, products, sizes, colors }: Categor
                 )}
               </NoResults>
             ) : (
-              <ProductGrid items={sorted} columns={3} priorityCount={3} />
+              <>
+                <ProductGrid items={products} columns={3} priorityCount={3} />
+                <Pagination page={page} path={path} params={linkParams} />
+              </>
             )}
           </div>
         </div>

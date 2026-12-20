@@ -22,7 +22,8 @@ export const Filter = ({ data, name, valueKey }: FilterProps) => {
     const current = queryString.parse(searchParams.toString());
     const query = {
       ...current,
-      [valueKey]: id
+      [valueKey]: id,
+      page: null,
     }
 
     if (current[valueKey] === id) {

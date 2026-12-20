@@ -20,6 +20,7 @@ export interface Product {
   size: Size;
   price: string;
   isFeatured: boolean;
+  createdAt?: string;
   images: Image[];
   /** Empty or missing: the product sells as one item using `size` and `color`. */
   variants?: ProductVariant[];
