@@ -1,24 +1,37 @@
 import { getBillboards } from "@/actions/get-billboards";
+import { getCategories } from "@/actions/get-categories";
 import { getProducts } from "@/actions/get-products";
-import { Billboard } from "@/components/billboard";
-import { ProductList } from "@/components/product-list";
-import { Container } from "@/components/ui/container";
+import { CategoryRows } from "@/components/home/category-rows";
+import { EverythingGrid } from "@/components/home/everything-grid";
+import { FeaturedStage } from "@/components/home/featured-stage";
+import { Hero } from "@/components/home/hero";
+import { HowItWorks } from "@/components/home/how-it-works";
+import { Lookbook } from "@/components/home/lookbook";
+import { Ticker } from "@/components/home/ticker";
+import { groupByCategory } from "@/lib/catalog";
 
 export const revalidate = 0;
 
 const HomePage = async () => {
-  const billboard = await getBillboards();
-  const products = await getProducts({ isFeatured: true });
+  const [billboards, products, categories] = await Promise.all([
+    getBillboards(),
+    getProducts({}),
+    getCategories(),
+  ]);
+
+  const featured = products.filter((product) => product.isFeatured);
+  const groups = groupByCategory(categories, products);
 
   return (
-    <Container>
-      <div className="space-y-10 pb-10">
-        <Billboard data={billboard[0]} />
-        <div className="flex flex-col gap-y-8 px-4 sm:px-6 lg:px-8">
-          <ProductList title="Featured Products" items={products} />
-        </div>
-      </div>
-    </Container>
+    <>
+      <Hero billboard={billboards[0]} categories={categories} products={products} featured={featured} />
+      <Ticker categories={categories} products={products} />
+      <FeaturedStage items={featured} />
+      <CategoryRows groups={groups} />
+      <Lookbook products={products} />
+      <EverythingGrid products={products} groups={groups} />
+      <HowItWorks />
+    </>
   );
 };
 

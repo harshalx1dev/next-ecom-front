@@ -1,42 +1,24 @@
-"use client";
-
+import { getProducts } from "@/actions/get-products";
 import { Container } from "@/components/ui/container";
-import useCart from "@/hooks/use-cart";
-import { useEffect, useState } from "react";
-import { CartItem } from "./_components/cart-item";
-import { Summary } from "./_components/summary";
+import { CartView } from "./_components/cart-view";
+import { Suspense } from "react";
 
-const CartPage = () => {
-  const [isMounted, setIsMounted] = useState(false);
+export const revalidate = 0;
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, [])
+export const metadata = {
+  title: "Cart",
+};
 
-  const { items } = useCart();
-
-  if (!isMounted) return null;
+const CartPage = async () => {
+  const featured = await getProducts({ isFeatured: true });
 
   return (
-    <div className="bg-white">
-      <Container>
-        <div className="px-4 py-16 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold text-black">Shopping Cart</h1>
-          <div className="mt-12 lg:grid lg:grid-cols-12 lg:items-start gap-x-12">
-            <div className="lg:col-span-7 ">
-              {items.length === 0 && <p className="text-neutral-500">No items added to cart</p>}
-              <ul>
-                {items.map(item => (
-                  <CartItem key={item.id} item={item} />
-                ))}
-              </ul>
-            </div>
-            <Summary />
-          </div>
-        </div>
-      </Container>
-    </div>
-  )
+    <Container>
+      <Suspense>
+        <CartView featured={featured.slice(0, 4)} />
+      </Suspense>
+    </Container>
+  );
 };
 
 export default CartPage;

@@ -10,7 +10,7 @@ interface CartItem extends Product {
 
 interface CartStore {
   items: CartItem[];
-  addItem: (data: Product) => void;
+  addItem: (data: Product, quantity?: number) => void;
   removeItem: (id: string) => void;
   removeAll: () => void;
   increaseQuantity: (id: string) => void;
@@ -21,7 +21,7 @@ const useCart = create(
   persist<CartStore>(
     (set, get) => ({
       items: [],
-      addItem: (data) => {
+      addItem: (data, quantity = 1) => {
         const currentItems = get().items;
         const existingItem = currentItems.find((item) => item.id === data.id);
 
@@ -29,14 +29,14 @@ const useCart = create(
           // just increase quantity
           set({
             items: currentItems.map((item) =>
-              item.id === data.id ? { ...item, quantity: item.quantity + 1 } : item
+              item.id === data.id ? { ...item, quantity: item.quantity + quantity } : item
             ),
           });
           toast.success("Increased quantity!");
           return;
         }
 
-        set({ items: [...get().items, { ...data, quantity: 1 }] });
+        set({ items: [...get().items, { ...data, quantity }] });
         toast.success("Item added to cart");
       },
       removeItem: (id) => {

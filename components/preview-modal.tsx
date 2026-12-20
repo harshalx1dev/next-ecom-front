@@ -12,12 +12,12 @@ export const PreviewModal = () => {
 
   return (
     <Modal open={isOpen} onClose={onClose}>
-      <div className="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
-        <div className="sm:col-span-4 lg:col-span-5">
-          <Gallery images={product.images} />
+      <div className="grid w-full grid-cols-1 items-start gap-x-8 gap-y-8 sm:grid-cols-12">
+        <div className="sm:col-span-5">
+          <Gallery images={product.images} name={product.name} glow={product.color?.value} sizes="(min-width: 640px) 380px, 90vw" />
         </div>
-        <div className="sm:col-span-8 lg:col-span-7">
-          <Info product={product} />
+        <div className="sm:col-span-7">
+          <Info product={product} variant="modal" />
         </div>
       </div>
     </Modal>

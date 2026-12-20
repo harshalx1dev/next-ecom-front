@@ -1,52 +1,134 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Product } from "@/types";
+import { cn } from "@/lib/utils";
+import { AddToCartButton } from "./add-to-cart";
 import { Currency } from "./ui/currency";
-import { CustomButton } from "./ui/custom-button";
-import { ShoppingCart } from "lucide-react";
-import useCart from "@/hooks/use-cart";
-import { MouseEventHandler } from "react";
 
 interface InfoProps {
   product: Product;
+  /** "page" adds the mobile sticky buy bar; "modal" is the quick-view version. */
+  variant?: "page" | "modal";
 }
 
-export const Info = ({ product }: InfoProps) => {
-  const { addItem } = useCart();
+const stepperButton =
+  "grid size-11 cursor-pointer place-items-center text-ink transition-colors duration-300 hover:bg-raised disabled:cursor-not-allowed disabled:opacity-40";
 
-  const onAddToCart: MouseEventHandler<HTMLButtonElement> = (event) => {
-    event.stopPropagation();
-    addItem(product);
-  };
+export const Info = ({ product, variant = "page" }: InfoProps) => {
+  const [quantity, setQuantity] = useState(1);
+  const [barVisible, setBarVisible] = useState(false);
+  const mainButton = useRef<HTMLDivElement>(null);
+  const Heading = variant === "page" ? "h1" : "h2";
+
+  // The sticky buy bar appears once the main button is out of view.
+  useEffect(() => {
+    if (variant !== "page") return;
+    const node = mainButton.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setBarVisible(!entry.isIntersecting), { threshold: 0 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [variant]);
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-900">{product.name}</h1>
-      <div className="mt-3 flex items-end justify-between">
-        <p className="text-2xl text-gray-900">
-          <Currency value={product.price} />
-        </p>
-      </div>
-      <hr className="my-4" />
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center gap-x-4">
-          <h3 className="font-semibold text-black">Size:</h3>
-          <div>{product.size.name}</div>
+      <Heading className="display text-[clamp(2.2rem,4.2vw,3.6rem)] text-ink">{product.name}</Heading>
+      <p className="mt-5">
+        <Currency value={product.price} className="text-3xl" />
+      </p>
+
+      <dl className="mt-8 divide-y divide-line border-y border-line text-[15px]">
+        {product.category?.name && (
+          <div className="flex items-center justify-between gap-4 py-3.5">
+            <dt className="text-dim">Category</dt>
+            <dd className="text-ink">
+              <Link
+                href={`/categories/${product.category.id}`}
+                className="rounded-sm underline decoration-line underline-offset-4 transition-colors duration-300 hover:decoration-mint"
+              >
+                {product.category.name}
+              </Link>
+            </dd>
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-4 py-3.5">
+          <dt className="text-dim">Size</dt>
+          <dd className="mono text-ink">
+            {product.size?.name}
+            {product.size?.value ? <span className="text-dim"> / {product.size.value}</span> : null}
+          </dd>
         </div>
-        <div className="flex items-center gap-x-4">
-          <h3 className="font-semibold text-black">Color:</h3>
-          <div
-            className="h-6 w-6 rounded-full border border-gray-600"
-            style={{ backgroundColor: product.color.value }}
-          />
+        <div className="flex items-center justify-between gap-4 py-3.5">
+          <dt className="text-dim">Colour</dt>
+          <dd className="flex items-center gap-2.5 text-ink">
+            <span
+              aria-hidden="true"
+              className="size-4 rounded-full shadow-[inset_0_0_0_1px_rgb(128_128_128/0.5)]"
+              style={{ backgroundColor: product.color?.value }}
+            />
+            {product.color?.name}
+            <span className="mono text-dim">{product.color?.value}</span>
+          </dd>
         </div>
+      </dl>
+
+      <div ref={mainButton} className="mt-8 flex flex-wrap items-center gap-3">
+        <div
+          role="group"
+          aria-label="Quantity"
+          className="inline-flex items-center overflow-hidden rounded-xl border border-line bg-surface"
+        >
+          <button
+            type="button"
+            className={stepperButton}
+            aria-label="Decrease quantity"
+            disabled={quantity <= 1}
+            onClick={() => setQuantity((value) => Math.max(1, value - 1))}
+          >
+            <Minus aria-hidden="true" size={16} />
+          </button>
+          <span className="mono min-w-9 text-center text-[15px]" aria-live="polite">
+            {quantity}
+          </span>
+          <button
+            type="button"
+            className={stepperButton}
+            aria-label="Increase quantity"
+            disabled={quantity >= 99}
+            onClick={() => setQuantity((value) => Math.min(99, value + 1))}
+          >
+            <Plus aria-hidden="true" size={16} />
+          </button>
+        </div>
+        <AddToCartButton
+          product={product}
+          quantity={quantity}
+          flyFrom={variant === "page" ? "[data-fly-origin='gallery']" : undefined}
+          className="min-w-44 flex-1 sm:flex-none"
+        />
       </div>
-      <div className="mt-10 flex items-center gap-x-3">
-        <CustomButton className="flex items-center gap-x-2" onClick={onAddToCart}>
-          Add To Cart
-          <ShoppingCart />
-        </CustomButton>
-      </div>
+
+      {variant === "page" && (
+        <div
+          aria-hidden={!barVisible}
+          inert={!barVisible}
+          className={cn(
+            "fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-gutter pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 transition-transform duration-500 ease-out-expo lg:hidden",
+            barVisible ? "translate-y-0" : "translate-y-full"
+          )}
+        >
+          <div className="mx-auto flex max-w-[1440px] items-center gap-4">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[15px] font-medium text-ink">{product.name}</p>
+              <Currency value={Number(product.price) * quantity} className="text-[13px] text-ink-2" />
+            </div>
+            <AddToCartButton product={product} quantity={quantity} size="sm" />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

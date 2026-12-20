@@ -1,30 +1,33 @@
 import { getOrders } from "@/actions/get-orders";
 import OrderList from "@/components/order-list";
+import { Container } from "@/components/ui/container";
 import { Order } from "@/types";
+
+export const metadata = {
+  title: "Orders",
+};
 
 const OrdersPage = async () => {
   let orders: Order[] = [];
 
   try {
     orders = await getOrders();
-    console.log('Orders: ', orders);
-    
   } catch (error) {
-    console.log('Orders Error: ', error);
+    console.error('[ORDERS]', error);
   }
 
   return (
-    <div className="mx-auto max-w-7xl border-b border-border bg-card px-6 lg:px-8">
-      <div className="py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Orders</h1>
-            <p className="text-muted-foreground mt-1">View your orders</p>
-          </div>
+    <Container>
+      <div className="pb-10 pt-12 sm:pt-16">
+        <h1 className="h-section">
+          <span>Orders</span>
+          <span>Each order, paid or unpaid.</span>
+        </h1>
+        <div className="mt-10">
+          <OrderList orders={orders || []} />
         </div>
       </div>
-      <OrderList orders={orders || []} />
-    </div>
+    </Container>
   );
 };
 

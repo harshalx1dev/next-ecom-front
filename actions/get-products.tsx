@@ -20,8 +20,14 @@ export const getProducts = async ({ categoryId, colorId, isFeatured, sizeId }: Q
       isFeatured
     }
   })
-  
-  const productsRes = await fetch(newUrl);
-  const body = await productsRes.json();
-  return body.data;
+
+  try {
+    const productsRes = await fetch(newUrl);
+    if (!productsRes.ok) return [];
+    const body = await productsRes.json();
+    return body.data ?? [];
+  } catch (error) {
+    console.error('[GET_PRODUCTS]', error);
+    return [];
+  }
 }

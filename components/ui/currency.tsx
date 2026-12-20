@@ -1,22 +1,9 @@
-"use client";
+import { cn } from "@/lib/utils";
+import { formatPrice } from "@/lib/format";
 
-import { useEffect, useState } from "react";
-
-export const priceFormatter = new Intl.NumberFormat("en-in", {
-  style: "currency",
-  currency: "USD"
-})
-
-export const Currency = ({ value }: { value?: string | number }) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, [])
-
-  if (!isMounted) return null;
-
+// Prices are data, so they are set in Geist Mono with tabular figures.
+export const Currency = ({ value, className }: { value?: string | number; className?: string }) => {
   return (
-    <span className="font-semibold">{priceFormatter.format(Number(value))}</span>
+    <span className={cn("mono font-medium", className)}>{formatPrice(value)}</span>
   )
 }

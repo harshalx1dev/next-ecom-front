@@ -4,31 +4,23 @@ import { CustomButton } from "@/components/ui/custom-button";
 import { Currency } from "@/components/ui/currency";
 import useCart from "@/hooks/use-cart";
 import axios from "axios";
-import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { Loader2 } from "lucide-react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 
 export const Summary = () => {
-  const { items, removeAll } = useCart();
-  const searchParams = useSearchParams();
+  const items = useCart((state) => state.items);
+  const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    if (searchParams.get("success")) {
-      toast.success("Payment Completed!");
-      removeAll();
-    }
-
-    if (searchParams.get("canceled")) {
-      toast.error("Something went wrong!");
-    }
-  }, [searchParams, removeAll]);
-
-  // ✅ calculate total based on quantity
+  // calculate total based on quantity
   const grandTotal = items.reduce((sum, item) => {
     return sum + Number(item.price) * item.quantity;
   }, 0);
 
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+
   const onCheckout = async () => {
+    setIsLoading(true);
     try {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/checkout`,
@@ -40,31 +32,51 @@ export const Summary = () => {
         }
       );
 
-      window.location.href = response.data.url; // ✅ safer redirect
+      window.location.href = response.data.url;
     } catch (error) {
-      console.log(error);
+      console.error(error);
       toast.error("Checkout failed. Please try again.");
+      setIsLoading(false);
     }
   };
 
   return (
-    <div className="mt-16 rounded-lg bg-gray-50 px-4 py-6 sm:p-6 lg:col-span-5 lg:mt-0 lg:p-8">
-      <h2 className="text-lg font-medium text-gray-900">Order Summary</h2>
+    <div className="mt-12 rounded-card border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-24 lg:col-span-5 lg:mt-0">
+      <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">Order summary</h2>
 
-      <div className="mt-6 space-y-4">
-        <div className="flex items-center justify-between border-t border-gray-200 pt-4">
-          <div className="text-base font-medium text-gray-900">Order Total</div>
-          <Currency value={grandTotal} />
+      <dl className="mt-6 space-y-4">
+        <div className="flex items-center justify-between text-ink-2">
+          <dt>Subtotal, {itemCount === 1 ? "1 item" : `${itemCount} items`}</dt>
+          <dd>
+            <Currency value={grandTotal} />
+          </dd>
         </div>
-      </div>
+        <div className="flex items-center justify-between border-t border-line pt-4">
+          <dt className="text-lg font-semibold text-ink">Order total</dt>
+          <dd>
+            <Currency className="text-2xl font-semibold" value={grandTotal} />
+          </dd>
+        </div>
+      </dl>
 
       <CustomButton
         onClick={onCheckout}
-        className="w-full mt-6"
-        disabled={items.length === 0}
+        className="mt-8 w-full"
+        disabled={items.length === 0 || isLoading}
+        arrow={!isLoading}
       >
-        Checkout
+        {isLoading ? (
+          <>
+            <Loader2 aria-hidden="true" size={18} className="animate-spin" />
+            Redirecting to checkout
+          </>
+        ) : (
+          "Checkout"
+        )}
       </CustomButton>
+
+      <p className="mt-4 text-sm text-dim">Billing address and phone number are collected at checkout.</p>
+      <p className="mono mt-2 text-[13px] text-dim">Saved on this device.</p>
     </div>
   );
 };

@@ -1,11 +1,15 @@
+import { cn } from "@/lib/utils";
+
 interface ContainerProps {
-  children: React.ReactNode
+  children: React.ReactNode;
+  className?: string;
 }
 
-export const Container = ({ children }: ContainerProps) => {
+// Fluid storefront gutter, capped on very wide screens.
+export const Container = ({ children, className }: ContainerProps) => {
   return (
-     <div className="mx-auto max-w-7xl">
+    <div className={cn("mx-auto w-full max-w-[1440px] px-gutter", className)}>
       {children}
-     </div>
-  )
-}
+    </div>
+  );
+};

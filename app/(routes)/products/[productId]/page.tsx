@@ -2,30 +2,54 @@ import { getProduct } from "@/actions/get-product";
 import { getProducts } from "@/actions/get-products";
 import { Gallery } from "@/components/gallery";
 import { Info } from "@/components/info";
-import { ProductList } from "@/components/product-list";
+import { ProductRail } from "@/components/product-rail";
+import { RecentlyViewed } from "@/components/recently-viewed";
 import { Container } from "@/components/ui/container";
+import { notFound } from "next/navigation";
+import Link from "next/link";
 
 const ProductPage = async ({ params }: { params: Promise<{ productId: string }> }) => {
   const { productId } = await params;
   const product = await getProduct(productId);
-  const suggestedProducts = await getProducts({ categoryId: product?.category?.id });
+  if (!product) notFound();
+  const suggestedProducts = await getProducts({ categoryId: product.category?.id });
+  const related = suggestedProducts.filter((item) => item.id !== product.id);
+
+  const crumb = "rounded-sm transition-colors duration-300 hover:text-ink";
 
   return (
-    <div className="bg-white">
-      <Container>
-          <div className="px-4 py-10 sm:px-6 lg:px-8">
-            <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8">
-              <Gallery images={product.images} />
-              <div className="mt-10 px-4 sm:mt-16 sm:px-0 lg:mt-0">
-                <Info product={product} />
-              </div>
-            </div>
-            <hr className="my-10" />
-            <ProductList title="Related Items" items={suggestedProducts} />
+    <Container>
+      <div className="pb-28 pt-8 sm:pt-10 lg:pb-20">
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-dim">
+            <li>
+              <Link href="/" className={crumb}>Home</Link>
+            </li>
+            {product.category?.name && (
+              <>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href={`/categories/${product.category.id}`} className={crumb}>{product.category.name}</Link>
+                </li>
+              </>
+            )}
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="max-w-[60vw] truncate text-ink">{product.name}</li>
+          </ol>
+        </nav>
+
+        <div className="mt-6 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-x-16">
+          <Gallery images={product.images} name={product.name} glow={product.color?.value} shared />
+          <div className="mt-12 lg:sticky lg:top-24 lg:mt-0">
+            <Info product={product} />
           </div>
-      </Container>
-    </div>
-  )
-}
+        </div>
+
+        <ProductRail title={product.category?.name ? `Also in ${product.category.name}` : "Related items"} items={related} />
+        <RecentlyViewed currentId={product.id} />
+      </div>
+    </Container>
+  );
+};
 
 export default ProductPage;
