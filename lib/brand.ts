@@ -1,2 +1,2 @@
-// Working name. The owner has not finalised it, so keep it in this one place.
-export const BRAND_NAME = "Vitrine";
+// Change the name here only; the lettering lives in components/brand-mark.tsx.
+export const BRAND_NAME = "Drape";
