@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The old address moved to drape.harshalx1.dev
+      { source: "/:path*", has: [{ type: "host", value: "shop.harshalx1.dev" }], destination: "https://drape.harshalx1.dev/:path*", permanent: false },
       // First slug the HMX1 store had (briefly live)
       { source: "/hmx1-b5fffe/:path*", destination: "/hmx1/:path*", permanent: true },
       { source: "/products", destination: `/${DEFAULT_STORE}/products`, permanent: false },
