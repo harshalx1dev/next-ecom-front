@@ -1,7 +1,7 @@
 import { SafeImage } from "@/components/ui/safe-image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { ThemeSegmented } from "@/components/theme-toggle";
 import { Container } from "@/components/ui/container";
 import { BRAND_NAME } from "@/lib/brand";
@@ -24,7 +24,7 @@ const StoresPage = async () => {
           <div className="flex h-16 items-center justify-between">
             <span className="flex items-center gap-2.5 font-display text-[21px] font-bold tracking-[-0.04em] text-ink">
               <BrandMark className="size-[26px] text-mint" />
-              {BRAND_NAME}
+              <BrandWordmark />
             </span>
             <ThemeSegmented iconOnly className="sm:hidden" />
             <ThemeSegmented className="hidden sm:inline-flex" />
