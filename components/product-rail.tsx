@@ -13,7 +13,7 @@ export const ProductRail = ({ title, items }: ProductRailProps) => {
   return (
     <section aria-label={title} className="mt-20">
       <h2 className="h-section !text-[clamp(1.6rem,3vw,2.4rem)]">{title}</h2>
-      <div className="snap-rail mt-8" role="list">
+      <div className="snap-rail mt-6" role="list">
         {items.map((product) => (
           <div key={product.id} role="listitem" className="w-[60vw] max-w-[280px] sm:w-[260px]">
             <ProductCard product={product} sizes="280px" />

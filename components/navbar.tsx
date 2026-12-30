@@ -21,7 +21,7 @@ export const Navbar = async ({ store }: { store: StoreInfo }) => {
           <Link
             href="/"
             aria-label={`${store.name} home`}
-            className="-ml-1 flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full px-1 font-display text-[21px] font-bold tracking-[-0.04em] text-ink"
+            className="-ml-1 flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full px-1 font-display text-[21px] font-bold tracking-[-0.04em] text-ink"
           >
             <BrandMark className="size-[26px] text-mint" />
             {store.name}

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/safe-image";
 import { CSSProperties, PointerEvent, useCallback, useRef, useState } from "react";
 import { Image as ImageType } from "@/types";
 import { cn } from "@/lib/utils";
@@ -65,7 +65,7 @@ export const Gallery = ({
       <div className="plinth plinth-lg" style={{ "--glow": glow || undefined } as CSSProperties}>
         <div
           data-fly-origin="gallery"
-          className="relative overflow-hidden rounded-card border border-line bg-surface"
+          className="relative overflow-hidden rounded-card border border-line bg-surface has-[>[tabindex]:focus-visible]:outline-2 has-[>[tabindex]:focus-visible]:outline-offset-[3px] has-[>[tabindex]:focus-visible]:outline-mint"
           style={shared ? ({ viewTransitionName: "product-image" } as CSSProperties) : undefined}
         >
           <div
@@ -75,7 +75,7 @@ export const Gallery = ({
             role="group"
             aria-roledescription="carousel"
             aria-label={`${name} images`}
-            className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain outline-none [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-mint [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] focus-visible:outline-none [&::-webkit-scrollbar]:hidden"
           >
             {images.map((image, i) => (
               <div
@@ -83,7 +83,7 @@ export const Gallery = ({
                 onPointerMove={onMove}
                 className="zoomable relative aspect-square w-full shrink-0 snap-center overflow-hidden"
               >
-                <Image
+                <SafeImage
                   fill
                   priority={i === 0}
                   sizes={sizes}
@@ -116,12 +116,12 @@ export const Gallery = ({
               aria-label={`Show ${name} image ${i + 1}`}
               onClick={() => go(i)}
               className={cn(
-                "relative flex cursor-pointer flex-col gap-2 rounded-md outline-none transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint",
+                "relative flex cursor-pointer flex-col gap-2 rounded-md transition-opacity duration-300",
                 index === i ? "opacity-100" : "opacity-60 hover:opacity-100"
               )}
             >
               <span className="relative block aspect-square overflow-hidden rounded-lg border border-line bg-surface">
-                <Image fill sizes="110px" src={image.url} alt="" className="object-cover object-center" />
+                <SafeImage fill sizes="110px" src={image.url} alt="" className="object-cover object-center" />
               </span>
               <span aria-hidden="true" className="tab-line h-0.5 w-full bg-mint shadow-[0_0_8px_var(--mint)]" />
             </button>

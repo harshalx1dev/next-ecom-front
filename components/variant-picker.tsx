@@ -1,6 +1,7 @@
 "use client";
 
-import { KeyboardEvent, ReactNode, useId } from "react";
+import { ReactNode, useId } from "react";
+import { onRadioKeyDown } from "@/lib/radio-keys";
 import { cn } from "@/lib/utils";
 import { Color, ProductVariant, Size } from "@/types";
 
@@ -14,20 +15,6 @@ interface VariantPickerProps {
 
 const option =
   "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 text-[15px] transition-[background-color,border-color,color] duration-300 disabled:cursor-not-allowed disabled:border-dashed disabled:text-dim disabled:line-through disabled:opacity-60";
-
-// Radio-group keyboard behaviour: one tab stop, arrows move to the next available option.
-const onGroupKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-  const forward = event.key === "ArrowRight" || event.key === "ArrowDown";
-  const backward = event.key === "ArrowLeft" || event.key === "ArrowUp";
-  if (!forward && !backward) return;
-  const radios = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("[role='radio']:not(:disabled)"));
-  const index = radios.indexOf(document.activeElement as HTMLButtonElement);
-  if (index === -1 || radios.length < 2) return;
-  event.preventDefault();
-  const next = radios[(index + (forward ? 1 : -1) + radios.length) % radios.length];
-  next.focus();
-  next.click();
-};
 
 const Group = ({
   label,
@@ -45,7 +32,7 @@ const Group = ({
         {label}
         {value && <span className="text-ink">{value}</span>}
       </p>
-      <div role="radiogroup" aria-labelledby={id} onKeyDown={onGroupKeyDown} className="mt-2.5 flex flex-wrap gap-2">
+      <div role="radiogroup" aria-labelledby={id} onKeyDown={onRadioKeyDown} className="mt-2.5 flex flex-wrap gap-2">
         {children}
       </div>
     </div>
@@ -64,6 +51,9 @@ export const VariantPicker = ({ variants, sizeId, colorId, onSizeChange, onColor
 
   const selectedSize = sizes.find((size) => size.id === sizeId);
   const selectedColor = colors.find((color) => color.id === colorId);
+  // The group's one tab stop: the checked option, or the first available one if that is sold out.
+  const sizeStop = (selectedSize && sizeStock(selectedSize.id) > 0 ? selectedSize : sizes.find((size) => sizeStock(size.id) > 0))?.id;
+  const colorStop = (selectedColor && colorStock(selectedColor.id) > 0 ? selectedColor : colors.find((color) => colorStock(color.id) > 0))?.id;
 
   return (
     <div className="mt-8 space-y-6">
@@ -78,7 +68,7 @@ export const VariantPicker = ({ variants, sizeId, colorId, onSizeChange, onColor
               role="radio"
               aria-checked={checked}
               disabled={soldOut}
-              tabIndex={checked ? 0 : -1}
+              tabIndex={size.id === sizeStop ? 0 : -1}
               onClick={() => onSizeChange(size.id)}
               className={cn(
                 option,
@@ -107,7 +97,7 @@ export const VariantPicker = ({ variants, sizeId, colorId, onSizeChange, onColor
               aria-checked={checked}
               aria-label={soldOut ? `${color.name} (sold out in this size)` : color.name}
               disabled={soldOut}
-              tabIndex={checked ? 0 : -1}
+              tabIndex={color.id === colorStop ? 0 : -1}
               onClick={() => onColorChange(color.id)}
               className={cn(
                 option,
@@ -135,7 +125,7 @@ export const StockLine = ({ stock }: { stock: number | undefined }) => {
   const text = stock === undefined || stock <= 0 ? "Sold out" : stock <= 5 ? `Only ${stock} left` : "In stock";
   const dot = stock === undefined || stock <= 0 ? "bg-dim" : stock <= 5 ? "bg-pending" : "bg-paid";
   return (
-    <p aria-live="polite" className="mt-5 flex items-center gap-2 text-[15px] text-ink-2">
+    <p aria-live="polite" aria-atomic="true" className="mt-5 flex items-center gap-2 text-[15px] text-ink-2">
       <span aria-hidden="true" className={cn("size-2 rounded-full", dot)} />
       {text}
     </p>

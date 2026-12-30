@@ -6,7 +6,7 @@ import { ThemeSegmented } from "./theme-toggle";
 import type { StoreInfo } from "@/lib/store";
 
 const linkClass =
-  "inline-flex min-h-11 items-center rounded-md text-[15px] text-ink-2 transition-colors duration-300 hover:text-mint";
+  "inline-flex min-h-11 min-w-11 items-center rounded-md text-[15px] text-ink-2 transition-colors duration-300 hover:text-mint";
 
 export const Footer = async ({ store }: { store: StoreInfo }) => {
   const categories = await getCategories(store.id);
@@ -17,7 +17,7 @@ export const Footer = async ({ store }: { store: StoreInfo }) => {
       <Container>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-12 pt-14 lg:grid-cols-[1.4fr_1fr_1fr_auto]">
           <div className="col-span-2 lg:col-span-1">
-            <Link href="/" className="flex w-fit items-center gap-2.5 font-display text-xl font-bold tracking-[-0.04em] text-ink">
+            <Link href="/" className="flex min-h-11 w-fit items-center gap-2.5 font-display text-xl font-bold tracking-[-0.04em] text-ink">
               <BrandMark className="size-6 text-mint" />
               {BRAND_NAME}
             </Link>

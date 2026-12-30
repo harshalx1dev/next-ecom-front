@@ -24,7 +24,7 @@ export const EverythingGrid = ({ products, groups }: EverythingGridProps) => {
 
   const tab = (selected: boolean) =>
     cn(
-      "relative flex min-h-11 flex-none cursor-pointer items-center gap-2 whitespace-nowrap px-1 pr-5 text-[15px] font-medium transition-colors duration-300",
+      "relative flex min-h-11 flex-none cursor-pointer items-center gap-2 whitespace-nowrap px-1 pr-5 text-[15px] font-medium transition-colors duration-300 focus-visible:-outline-offset-2",
       selected ? "text-ink" : "text-dim hover:text-ink"
     );
 

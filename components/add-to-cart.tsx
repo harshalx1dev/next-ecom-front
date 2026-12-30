@@ -80,10 +80,10 @@ export const AddToCartButton = ({
       aria-label={
         variant === "overlay"
           ? isSoldOut
-            ? `${product.name} is sold out`
+            ? `Sold out: ${product.name}`
             : needsChoice
-              ? `Choose options for ${product.name}`
-              : `Add ${product.name} to cart`
+              ? `Choose options: ${product.name}`
+              : `Add to cart: ${product.name}`
           : undefined
       }
       className={cn(

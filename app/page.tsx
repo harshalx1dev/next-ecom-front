@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/safe-image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
@@ -26,12 +26,13 @@ const StoresPage = async () => {
               <BrandMark className="size-[26px] text-mint" />
               {BRAND_NAME}
             </span>
-            <ThemeSegmented />
+            <ThemeSegmented iconOnly className="sm:hidden" />
+            <ThemeSegmented className="hidden sm:inline-flex" />
           </div>
         </Container>
       </header>
 
-      <main id="main" className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Container>
           <div className="pb-16 pt-12 sm:pt-16">
             <h1 className="h-section">
@@ -51,7 +52,7 @@ const StoresPage = async () => {
                       >
                         <div className="relative aspect-[16/10] bg-raised">
                           {cover && (
-                            <Image
+                            <SafeImage
                               src={cover}
                               alt=""
                               fill

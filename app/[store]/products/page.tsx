@@ -47,6 +47,7 @@ const AllProductsPage = async ({ params, searchParams }: AllProductsPageProps) =
             <NoResults title="No products yet" message="This store has not added any products. Check back soon." />
           ) : (
             <>
+              <h2 className="sr-only">Products</h2>
               <ProductGrid items={page.items} priorityCount={4} />
               <Pagination page={page} path={path} params={kept} />
             </>

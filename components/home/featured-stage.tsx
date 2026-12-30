@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/safe-image";
 import Link from "@/components/store-link";
 import { CSSProperties } from "react";
 import { Product } from "@/types";
@@ -49,7 +49,7 @@ export const FeaturedStage = ({ items }: FeaturedStageProps) => {
                 aria-label={`${lead.name}, view product`}
               >
                 {image ? (
-                  <Image
+                  <SafeImage
                     src={image}
                     alt=""
                     fill
@@ -72,7 +72,7 @@ export const FeaturedStage = ({ items }: FeaturedStageProps) => {
                 <div className="flex items-center justify-between gap-4 py-3.5">
                   <dt className="text-dim">Category</dt>
                   <dd className="text-ink">
-                    <Link href={`/categories/${lead.category.id}`} className="rounded-sm underline decoration-line underline-offset-4 transition-colors duration-300 hover:decoration-mint">
+                    <Link href={`/categories/${lead.category.id}`} className="-my-3.5 inline-block rounded-sm py-3.5 underline decoration-line underline-offset-4 transition-colors duration-300 hover:decoration-mint">
                       {lead.category.name}
                     </Link>
                   </dd>

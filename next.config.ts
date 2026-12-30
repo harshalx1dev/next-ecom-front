@@ -1,14 +1,12 @@
 import type { NextConfig } from "next";
+import { IMAGE_HOSTS } from "./lib/image-hosts";
 
 // Stores now live under /{storeSlug}. Old single-store URLs go to the original store.
 const DEFAULT_STORE = process.env.DEFAULT_STORE_SLUG || "hmx1";
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'res.cloudinary.com' },
-      { protocol: 'https', hostname: 'cdn.dummyjson.com' }
-    ]
+    remotePatterns: IMAGE_HOSTS.map((hostname) => ({ protocol: "https" as const, hostname })),
   },
   async redirects() {
     return [

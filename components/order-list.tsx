@@ -1,12 +1,12 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Currency } from "@/components/ui/currency";
 import { ButtonLink } from "@/components/ui/custom-button";
 import { CalendarDays, MapPin, Phone, ShoppingBag } from "lucide-react";
 import { Order, OrderItem } from "@/types";
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/safe-image";
 
 const OrderList = ({ orders }: { orders: Order[] }) => {
   const calculateOrderTotal = (products: OrderItem[]) => {
@@ -40,9 +40,9 @@ const OrderList = ({ orders }: { orders: Order[] }) => {
         <Card key={order.id} className="gap-0 overflow-hidden py-0">
           <CardHeader className="block border-b border-line bg-raised p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <CardTitle className="mono min-w-0 break-all text-sm font-medium leading-snug">
+              <h2 className="mono min-w-0 break-all text-sm font-medium leading-snug">
                 Order {order.id}
-              </CardTitle>
+              </h2>
               <Badge variant={order.isPaid ? "paid" : "pending"}>
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
                 {order.isPaid ? "Paid" : "Unpaid"}
@@ -81,7 +81,7 @@ const OrderList = ({ orders }: { orders: Order[] }) => {
               {order.orderItems.map(({ product, quantity, variant }, index) => (
                 <li key={index} className="flex items-center gap-4 py-4 first:pt-0">
                   {product.images?.[0]?.url ? (
-                    <Image
+                    <SafeImage
                       width={72}
                       height={72}
                       src={product.images[0].url}
@@ -93,7 +93,7 @@ const OrderList = ({ orders }: { orders: Order[] }) => {
                   )}
 
                   <div className="min-w-0 flex-1">
-                    <h4 className="truncate font-semibold text-ink">
+                    <h4 className="line-clamp-2 break-words font-semibold text-ink">
                       {product.name}
                     </h4>
                     <p className="text-sm text-dim">

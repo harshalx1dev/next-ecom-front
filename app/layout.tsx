@@ -5,7 +5,6 @@ import { ViewTransitionGate } from "@/components/view-transition";
 import { BRAND_NAME } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
-import { ModalProvider } from "@/providers/modal-provider";
 import { ToastProvider } from "@/providers/toast-provider";
 
 const bricolage = Bricolage_Grotesque({
@@ -63,7 +62,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <ModalProvider />
         <ToastProvider />
         <ViewTransitionGate />
         {children}

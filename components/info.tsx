@@ -5,6 +5,7 @@ import Link from "@/components/store-link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Product } from "@/types";
 import { cn } from "@/lib/utils";
+import { variantLabel } from "@/hooks/use-cart";
 import { AddToCartButton } from "./add-to-cart";
 import { Currency } from "./ui/currency";
 import { StockLine, VariantPicker } from "./variant-picker";
@@ -16,7 +17,7 @@ interface InfoProps {
 }
 
 const stepperButton =
-  "grid size-11 cursor-pointer place-items-center text-ink transition-colors duration-300 hover:bg-raised disabled:cursor-not-allowed disabled:opacity-40";
+  "grid size-11 cursor-pointer place-items-center text-ink transition-colors duration-300 hover:bg-raised focus-visible:-outline-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-transparent";
 
 export const Info = ({ product, variant = "page" }: InfoProps) => {
   const [quantity, setQuantity] = useState(1);
@@ -84,7 +85,7 @@ export const Info = ({ product, variant = "page" }: InfoProps) => {
             <dd className="text-ink">
               <Link
                 href={`/categories/${product.category.id}`}
-                className="rounded-sm underline decoration-line underline-offset-4 transition-colors duration-300 hover:decoration-mint"
+                className="-my-3.5 inline-block rounded-sm py-3.5 underline decoration-line underline-offset-4 transition-colors duration-300 hover:decoration-mint"
               >
                 {product.category.name}
               </Link>
@@ -126,19 +127,20 @@ export const Info = ({ product, variant = "page" }: InfoProps) => {
             type="button"
             className={stepperButton}
             aria-label="Decrease quantity"
-            disabled={shown <= 1}
+            aria-disabled={shown <= 1}
             onClick={() => setQuantity(Math.max(1, shown - 1))}
           >
             <Minus aria-hidden="true" size={16} />
           </button>
-          <span className="mono min-w-9 text-center text-[15px]" aria-live="polite">
+          <span className="mono min-w-9 text-center text-[15px]" aria-live="polite" aria-atomic="true">
+            <span className="sr-only">Quantity </span>
             {shown}
           </span>
           <button
             type="button"
             className={stepperButton}
             aria-label="Increase quantity"
-            disabled={shown >= maxQuantity}
+            aria-disabled={shown >= maxQuantity}
             onClick={() => setQuantity(Math.min(maxQuantity, shown + 1))}
           >
             <Plus aria-hidden="true" size={16} />
@@ -156,6 +158,7 @@ export const Info = ({ product, variant = "page" }: InfoProps) => {
 
       {variant === "page" && (
         <div
+          data-buy-bar=""
           aria-hidden={!barVisible}
           inert={!barVisible}
           className={cn(
@@ -166,7 +169,10 @@ export const Info = ({ product, variant = "page" }: InfoProps) => {
           <div className="mx-auto flex max-w-[1440px] items-center gap-4">
             <div className="min-w-0 flex-1">
               <p className="truncate text-[15px] font-medium text-ink">{product.name}</p>
-              <Currency value={Number(product.price) * shown} className="text-[13px] text-ink-2" />
+              <p className="flex min-w-0 items-baseline gap-2 text-[13px] text-ink-2">
+                {selected && <span className="mono truncate">{variantLabel(selected)}</span>}
+                <Currency value={Number(product.price) * shown} className="shrink-0" />
+              </p>
             </div>
             <AddToCartButton product={product} quantity={shown} chosen={selected} soldOut={soldOut} size="sm" />
           </div>

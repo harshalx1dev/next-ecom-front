@@ -1,7 +1,7 @@
 "use client";
 
 import { Product } from "@/types";
-import Image from "next/image";
+import { SafeImage } from "./safe-image";
 import Link from "@/components/store-link";
 import { useStoreHref } from "@/components/store-context";
 import { useRouter } from "next/navigation";
@@ -54,11 +54,11 @@ export const ProductCard = ({ product, className, priority, sizes = defaultSizes
         <div
           ref={frame}
           data-fly-origin
-          className="spill relative aspect-[4/5] overflow-hidden rounded-card border border-line bg-surface"
+          className="spill relative aspect-[4/5] overflow-clip rounded-card border border-line bg-surface"
         >
           {primary ? (
             <>
-              <Image
+              <SafeImage
                 src={primary}
                 alt=""
                 fill
@@ -67,7 +67,8 @@ export const ProductCard = ({ product, className, priority, sizes = defaultSizes
                 className="object-cover object-center transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
               />
               {secondary && (
-                <Image
+                <SafeImage
+                  fallback="none"
                   src={secondary}
                   alt=""
                   fill

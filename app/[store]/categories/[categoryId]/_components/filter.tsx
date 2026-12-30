@@ -42,7 +42,7 @@ export const Filter = ({ data, name, valueKey }: FilterProps) => {
 
   return (
     <div className="mb-8">
-      <h3 className="font-display text-sm font-medium text-dim">{name}</h3>
+      <h2 className="font-display text-sm font-medium text-dim">{name}</h2>
       <div className="mt-3 flex flex-wrap gap-2">
         {data.map((filter) => {
           const selected = selectedValue === filter.id;

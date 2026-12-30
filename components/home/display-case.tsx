@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/safe-image";
 import Link from "@/components/store-link";
 import { CSSProperties, useEffect, useState } from "react";
 import { formatPrice } from "@/lib/format";
@@ -64,7 +64,7 @@ export const DisplayCase = ({ items, emptyText = "Nothing on display yet." }: Di
           }}
         >
           {items.map((item, i) => (
-            <Image
+            <SafeImage
               key={item.id}
               src={item.image}
               alt={i === index ? item.name : ""}
@@ -99,7 +99,7 @@ export const DisplayCase = ({ items, emptyText = "Nothing on display yet." }: Di
             <Link
               key={active.id}
               href={active.href}
-              className="rise flex min-w-0 items-center gap-2.5 rounded-md py-2 transition-colors duration-300 hover:text-ink"
+              className="rise flex min-w-0 items-center gap-2.5 min-h-11 rounded-md py-2 transition-colors duration-300 hover:text-ink"
               style={{ "--d": 0 } as CSSProperties}
             >
               {active.colorValue && (
@@ -118,8 +118,8 @@ export const DisplayCase = ({ items, emptyText = "Nothing on display yet." }: Di
               <button
                 type="button"
                 onClick={() => setIndex((value) => (value + 1) % items.length)}
-                aria-label={`Show next piece, now ${index + 1} of ${items.length}`}
-                className="min-h-11 shrink-0 cursor-pointer rounded-md px-2 text-dim transition-colors duration-300 hover:text-ink"
+                aria-label={`${index + 1}/${items.length}, show next piece`}
+                className="min-h-11 min-w-11 shrink-0 cursor-pointer rounded-md px-2 text-dim transition-colors duration-300 hover:text-ink"
               >
                 {index + 1}/{items.length}
               </button>

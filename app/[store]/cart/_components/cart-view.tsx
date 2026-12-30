@@ -22,7 +22,7 @@ export const CartView = ({ featured }: { featured: Product[] }) => {
 
   return (
     <div className="pb-10 pt-12 sm:pt-16">
-      <h1 className="h-section">
+      <h1 tabIndex={-1} className="h-section">
         <span>Your cart</span>
         {isMounted && (
           <span className="mono !text-[0.34em] !tracking-normal !leading-normal">

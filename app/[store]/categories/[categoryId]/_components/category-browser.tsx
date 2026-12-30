@@ -70,7 +70,7 @@ export const CategoryBrowser = ({ categoryId, products, page, sort, sizes, color
             <div className="mt-4 flex flex-wrap items-center gap-2" aria-label="Active filters" role="group">
               {activeSize && (
                 <button type="button" className={chip} onClick={() => clear("sizeId")} aria-label={`Remove filter: size ${activeSize.name}`}>
-                  <span className="text-dim">Size</span> {activeSize.name}
+                  <span className="text-ink-2">Size</span> {activeSize.name}
                   <X aria-hidden="true" size={15} />
                 </button>
               )}
@@ -109,6 +109,7 @@ export const CategoryBrowser = ({ categoryId, products, page, sort, sizes, color
               </NoResults>
             ) : (
               <>
+                <h2 className="sr-only">Products</h2>
                 <ProductGrid items={products} columns={3} priorityCount={3} />
                 <Pagination page={page} path={path} params={linkParams} />
               </>

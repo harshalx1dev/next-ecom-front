@@ -45,7 +45,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
   const suggestedProducts = await getProducts(store.id, { categoryId: product.category?.id });
   const related = suggestedProducts.filter((item) => item.id !== product.id);
 
-  const crumb = "rounded-sm transition-colors duration-300 hover:text-ink";
+  const crumb = "-my-[13px] inline-block rounded-sm py-[13px] transition-colors duration-300 hover:text-ink";
 
   return (
     <Container>
@@ -54,7 +54,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-dim">
             <li>
-              <Link href="/" className={crumb}>Home</Link>
+              <Link href="/" className={`${crumb} -mx-1 px-1`}>Home</Link>
             </li>
             {product.category?.name && (
               <>

@@ -28,7 +28,7 @@ export const CategoryBand = ({ category }: { category: Category }) => {
               <KineticText text={category.name} />
             </span>
             {label && label !== category.name && (
-              <span className="display-2 mt-2 block text-[0.42em] leading-[1.1] tracking-[-0.03em]">
+              <span className="display-2 mt-2 block text-ink-2 text-[0.42em] leading-[1.1] tracking-[-0.03em]">
                 <KineticText text={label} startAt={wordCount(category.name)} />
               </span>
             )}

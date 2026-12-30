@@ -3,6 +3,7 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
+import { onRadioKeyDown } from "@/lib/radio-keys";
 import {
   getServerThemeSnapshot,
   getThemeSnapshot,
@@ -46,6 +47,7 @@ export const ThemeSegmented = ({ className, iconOnly }: { className?: string; ic
     <div
       role="radiogroup"
       aria-label="Theme"
+      onKeyDown={onRadioKeyDown}
       className={cn("inline-flex rounded-full border border-line bg-surface p-1", className)}
     >
       {order.map((value) => {
@@ -57,6 +59,7 @@ export const ThemeSegmented = ({ className, iconOnly }: { className?: string; ic
             type="button"
             role="radio"
             aria-checked={selected}
+            tabIndex={selected ? 0 : -1}
             onClick={() => setTheme(value)}
             aria-label={iconOnly ? labels[value] : undefined}
             className={cn(

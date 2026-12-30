@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/safe-image";
 import Link from "@/components/store-link";
 import { ArrowRight } from "lucide-react";
 import { CSSProperties } from "react";
@@ -35,7 +35,7 @@ export const CategoryRows = ({ groups }: CategoryRowsProps) => {
               <Reveal key={category.id} index={Math.min(index, 3)}>
                 <Link
                   href={`/categories/${category.id}`}
-                  className="cat-row group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-5 overflow-hidden border-b border-line px-1 pr-4 py-7 outline-none sm:gap-x-8 sm:py-9 lg:grid-cols-[auto_1fr_auto_auto] lg:gap-x-12"
+                  className="cat-row group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-5 overflow-hidden border-b border-line px-1 pr-4 py-7 sm:gap-x-8 sm:py-9 lg:grid-cols-[auto_1fr_auto_auto] lg:gap-x-12"
                 >
                   {billboard && (
                     <span
@@ -43,7 +43,7 @@ export const CategoryRows = ({ groups }: CategoryRowsProps) => {
                       className="row-reveal pointer-events-none absolute inset-0 bg-cover bg-center"
                       style={{ backgroundImage: `url(${JSON.stringify(billboard)})` }}
                     >
-                      <span className="absolute inset-0 bg-ground/75" />
+                      <span className="absolute inset-0 bg-ground/80" />
                     </span>
                   )}
                   <span aria-hidden="true" className="row-line pointer-events-none absolute inset-x-0 bottom-0 h-px bg-mint shadow-[0_0_12px_var(--mint)]" />
@@ -54,7 +54,7 @@ export const CategoryRows = ({ groups }: CategoryRowsProps) => {
 
                   <span className="relative min-w-0">
                     <span className="display block text-[clamp(2rem,4.6vw,4.2rem)] text-ink">{category.name}</span>
-                    <span className="mono mt-2 block text-[13px] text-dim">
+                    <span className="mono mt-2 block text-[13px] text-dim group-hover:text-ink-2 group-focus-visible:text-ink-2">
                       {count} {count === 1 ? "product" : "products"}
                     </span>
                   </span>
@@ -77,7 +77,7 @@ export const CategoryRows = ({ groups }: CategoryRowsProps) => {
                           className="thumb relative -ml-3 block aspect-[4/5] w-14 overflow-hidden rounded-lg border-2 border-ground bg-raised shadow-[var(--lift)] first:ml-0 sm:w-16 lg:w-20"
                           style={{ "--k": i - (thumbs.length - 1) / 2 } as CSSProperties}
                         >
-                          <Image src={product.images[0].url} alt="" fill sizes="80px" className="object-cover" />
+                          <SafeImage src={product.images[0].url} alt="" fill sizes="80px" className="object-cover" />
                         </span>
                       ))}
                     </span>

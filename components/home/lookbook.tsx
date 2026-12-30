@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/safe-image";
 import Link from "@/components/store-link";
 import { CSSProperties } from "react";
 import { Product } from "@/types";
@@ -47,13 +47,13 @@ export const Lookbook = ({ products }: LookbookProps) => {
                 key={product.id}
                 href={`/products/${product.id}`}
                 aria-label={`${product.name}, view product`}
-                className={`group relative block overflow-hidden rounded-card border border-line bg-surface outline-none lg:aspect-auto lg:[grid-column:var(--c)] lg:[grid-row:var(--r)] ${
+                className={`group relative block overflow-hidden rounded-card border border-line bg-surface lg:aspect-auto lg:[grid-column:var(--c)] lg:[grid-row:var(--r)] ${
                   index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-[4/5]"
                 }`}
                 style={{ "--c": `${c} / span ${cs}`, "--r": `${r} / span ${rs}` } as CSSProperties}
               >
                 <div className={`parallax ${index % 2 ? "parallax-b" : "parallax-a"} absolute inset-x-0 -inset-y-[14%]`}>
-                  <Image
+                  <SafeImage
                     src={product.images[0].url}
                     alt=""
                     fill

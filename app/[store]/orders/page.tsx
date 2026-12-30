@@ -47,10 +47,12 @@ const OrdersPage = async ({
             name="id"
             defaultValue={id}
             required
+            aria-invalid={failed || undefined}
+            aria-describedby={failed ? "order-error" : undefined}
             autoComplete="off"
             spellCheck={false}
             placeholder="Order ID"
-            className="mono h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 text-sm text-ink outline-none placeholder:text-dim focus-visible:border-mint focus-visible:ring-2 focus-visible:ring-mint/40"
+            className="mono h-11 w-full shrink-0 rounded-xl border border-line bg-surface px-4 text-sm text-ink outline-none placeholder:text-dim focus-visible:border-mint focus-visible:ring-2 focus-visible:ring-mint/40 sm:w-auto sm:min-w-0 sm:flex-1"
           />
           <button
             type="submit"
@@ -61,7 +63,7 @@ const OrdersPage = async ({
         </form>
 
         {failed && (
-          <p role="alert" className="mt-5 text-ink-2">
+          <p id="order-error" role="alert" className="mt-5 text-ink-2">
             We couldn&apos;t find an order with that ID. Check it and try again.
           </p>
         )}
