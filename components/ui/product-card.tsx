@@ -98,7 +98,7 @@ export const ProductCard = ({ product, className, priority, sizes = defaultSizes
         </div>
       </div>
 
-      <div className="mt-3 flex justify-between gap-3">
+      <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-3">
         <div className="min-w-0">
           <h3 className="font-medium leading-snug text-ink">
             <Link

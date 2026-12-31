@@ -1,5 +1,6 @@
 import { getOrder } from "@/actions/get-order";
 import OrderList from "@/components/order-list";
+import { RecentOrders } from "@/components/recent-orders";
 import { Container } from "@/components/ui/container";
 import { Order } from "@/types";
 import { requireStore } from "@/lib/store";
@@ -67,6 +68,8 @@ const OrdersPage = async ({
             We couldn&apos;t find an order with that ID. Check it and try again.
           </p>
         )}
+
+        <RecentOrders />
 
         {order && (
           <div className="mt-10">

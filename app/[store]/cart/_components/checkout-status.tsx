@@ -5,6 +5,8 @@ import Link from "@/components/store-link";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import useCart from "@/hooks/use-cart";
+import { useStore } from "@/components/store-context";
+import { rememberOrderId } from "@/lib/recent-orders";
 
 // Handles the return from Stripe: ?success=1 clears the cart, ?canceled=1 leaves it as it was.
 export const CheckoutStatus = () => {
@@ -13,17 +15,19 @@ export const CheckoutStatus = () => {
   const success = Boolean(searchParams.get("success"));
   const orderId = searchParams.get("order");
   const canceled = Boolean(searchParams.get("canceled"));
+  const store = useStore();
 
   useEffect(() => {
     if (success) {
       toast.success("Payment Completed!");
       removeAll();
+      if (orderId) rememberOrderId(store.id, orderId);
     }
 
     if (canceled) {
-      toast.error("Something went wrong!");
+      toast("Checkout canceled. Your cart is saved.", { id: "checkout-canceled" });
     }
-  }, [success, canceled, removeAll]);
+  }, [success, canceled, removeAll, orderId, store.id]);
 
   if (!success) return null;
 
